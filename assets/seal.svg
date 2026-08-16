@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="3"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M100 58 L108 78 L130 80 L114 94 L118 116 L100 104 L82 116 L86 94 L70 80 L92 78 Z" fill="currentColor"/>
+  <text x="100" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="currentColor">CURSOS INTERNACIONALES</text>
+  <text x="100" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="currentColor">USC · 1940</text>
+</svg>

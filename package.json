@@ -1,0 +1,12 @@
+{
+  "name": "usc-cursos-brochure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cursos Internacionales USC 2026 brochure",
+  "scripts": {
+    "pdf": "node print-pdf.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.15.0"
+  }
+}

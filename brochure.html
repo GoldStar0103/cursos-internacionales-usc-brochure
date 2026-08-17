@@ -5,657 +5,503 @@
 <title>Cursos Internacionales USC 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --red: #de1b24;
-    --red-deep: #b01018;
-    --ink: #111;
-    --teal: #0e8f8c;
-    --teal-d: #0a6e6c;
-    --cyan: #12c4d1;
-    --navy: #0b4a8a;
-    --navy-d: #08366a;
-    --yellow: #ffe14a;
-    --lime: #c6de3a;
-    --purple: #7a3ea3;
-    --magenta: #c23a7c;
-    --orange: #ef7a22;
-    --green: #163d32;
-    --green-l: #8fbf3a;
+    --orange: #e85d04;
+    --orange-2: #f48c06;
+    --gold: #ffba08;
+    --ink: #1c1c1c;
+    --muted: #5a5a5a;
+    --grey: #f0eeea;
+    --line: #e6e2dc;
     --white: #fff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    background: #c8ccd2;
-    color: var(--white);
-    font-family: Montserrat, "Segoe UI", sans-serif;
+    background: #c9cdd3;
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", sans-serif;
+    font-size: 10pt;
+    line-height: 1.38;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  h1, h2, h3, .display, .plus-list, .kicker, .stat, .brand {
-    font-family: Oswald, "Arial Narrow", sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+  h1, h2, h3, .serif, .stat, .toc-n, .rec-n, .page-num {
+    font-family: "Playfair Display", Georgia, serif;
   }
   .page {
-    width: 594mm;
-    height: 210mm;
+    width: 210mm;
+    height: 297mm;
+    background: var(--white);
     position: relative;
     overflow: hidden;
     page-break-after: always;
     break-after: page;
-    background: #fff;
   }
   .page:last-child { page-break-after: auto; }
-  .seal {
-    position: absolute;
-    right: 7mm;
-    bottom: 5mm;
-    width: 17mm;
-    height: 17mm;
-    color: #fff;
-    z-index: 8;
-    border: 0.45mm solid currentColor;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: Oswald, sans-serif;
-    font-size: 6.2pt;
-    letter-spacing: 0.08em;
-    box-shadow: inset 0 0 0 0.7mm currentColor;
+  .inner { padding: 14mm 16mm 18mm; height: 100%; }
+  .rule-top, .rule-bot {
+    position: absolute; left: 16mm; right: 16mm; height: 0.45mm;
+    background: var(--orange);
   }
-  .plus {
-    position: absolute;
-    font-family: Oswald, sans-serif;
-    font-weight: 400;
-    line-height: 1;
-    color: rgba(255,255,255,.92);
-    z-index: 6;
+  .rule-top { top: 8mm; }
+  .rule-bot { bottom: 8mm; }
+  .running {
+    position: absolute; left: 16mm; top: 5.2mm;
+    color: var(--orange); font-size: 7.6pt; font-weight: 700; letter-spacing: 0.02em;
   }
-  .plus.outline {
-    color: transparent;
-    -webkit-text-stroke: 1.1px rgba(255,255,255,.85);
+  .page-num {
+    position: absolute; bottom: 4.6mm; font-size: 10pt; color: #8a8a8a; font-weight: 700;
   }
-  .plus-list { list-style: none; }
-  .plus-list li {
-    position: relative;
-    padding-left: 6.5mm;
-    margin: 1.4mm 0;
-    font-family: Montserrat, sans-serif;
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: 0;
+  .page-num.l { left: 16mm; }
+  .page-num.r { right: 16mm; }
+  .circles-foot {
+    position: absolute; left: 28mm; right: 28mm; bottom: 0;
+    height: 22mm; pointer-events: none;
   }
-  .plus-list li::before {
-    content: "+";
-    position: absolute;
-    left: 0;
-    top: -0.2mm;
-    font-family: Oswald, sans-serif;
-    font-weight: 700;
+  .circles-foot i {
+    position: absolute; bottom: -8mm; width: 28mm; height: 28mm;
+    border-radius: 50%; background: rgba(230,226,220,.55);
   }
-  @page { size: 594mm 210mm; margin: 0; }
-  @media print {
-    html, body { background: #fff; }
-    .page { box-shadow: none; margin: 0; }
-  }
-  @media screen {
-    body { padding: 8mm 0; }
-    .page { margin: 0 auto 8mm; box-shadow: 0 10px 32px rgba(0,0,0,.28); }
-  }
+  .kicker { color: var(--orange); font-size: 8.2pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .title { font-size: 26pt; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
+  .lede { color: var(--muted); margin-top: 3mm; max-width: 168mm; }
+  .grad { background: linear-gradient(135deg, var(--gold) 0%, var(--orange-2) 48%, var(--orange) 100%); }
+  @page { size: A4; margin: 0; }
+  @media print { html, body { background: #fff; } .page { box-shadow: none; margin: 0; } }
+  @media screen { body { padding: 8mm 0; } .page { margin: 0 auto 8mm; box-shadow: 0 8px 28px rgba(0,0,0,.2); } }
 
-  /* P1 COVER */
-  .cover { background: #fff; color: #111; display: flex; }
-  .cover-back, .cover-front { width: 50%; height: 100%; position: relative; }
-  .cover-back { padding: 16mm 18mm 14mm 16mm; }
-  .wm {
-    position: absolute; inset: 8mm 8mm 8mm 10mm;
-    font-family: Oswald, sans-serif; font-weight: 700;
-    font-size: 92pt; line-height: 0.86; letter-spacing: -0.03em;
-    color: rgba(0,0,0,.055); text-transform: uppercase;
-    pointer-events: none;
-  }
-  .cover-back h2 {
-    font-size: 16pt; color: #111; margin: 28mm 0 8mm; max-width: 118mm;
-  }
-  .cover-back .blk { margin: 5mm 0 0; }
-  .cover-back .blk b {
-    display: block; font-family: Oswald, sans-serif; font-size: 9.2pt;
-    letter-spacing: 0.14em; margin-bottom: 1mm;
-  }
-  .cover-back .blk p { font-size: 9pt; color: #222; }
-  .cover-front {
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 16mm 18mm 20mm 14mm;
-  }
-  .cover-front .brand {
-    font-size: 118pt; color: var(--red); line-height: 0.78;
-    letter-spacing: -0.04em;
-  }
-  .cover-front .sub {
-    margin-top: 4mm; color: var(--red);
-    font-size: 16pt; letter-spacing: 0.08em;
-  }
-  .cover-front .for {
-    margin-top: 2mm; color: var(--red);
-    font-size: 13pt; letter-spacing: 0.16em; font-weight: 600;
-  }
-  .cover .seal { color: var(--red); }
-
-  /* P2 RED IDENTITY */
-  .ident { background: var(--red); }
-  .ident-pattern {
-    position: absolute; left: 0; right: 0; top: 0; height: 52%;
-    background:
-      radial-gradient(circle at 50% 50%, transparent 38%, rgba(255,180,180,.08) 39%, transparent 40%),
-      repeating-linear-gradient(90deg, var(--red) 0 62mm, var(--red-deep) 62mm 124mm);
-    opacity: 1;
-  }
-  .ident-seals {
-    position: absolute; inset: 3mm 8mm 50% 8mm;
-    display: grid; grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 3mm 4mm;
-    opacity: .28;
-  }
-  .ident-seals i {
-    display: block;
-    border: 0.35mm solid #fff;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 0.55mm #fff;
-  }
-  .ident-photo {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 54%;
-    background:
-      linear-gradient(180deg, var(--red) 0%, transparent 18%),
-      url("assets/p2-skyline.jpg") center 40% / cover no-repeat;
-    filter: grayscale(1) contrast(1.35);
-    mix-blend-mode: multiply;
-  }
-  .ident-photo::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: #de1b24;
-    mix-blend-mode: color;
-  }
-
-  /* P3 WELCOME */
-  .welcome {
-    background: linear-gradient(90deg, #0b6e6c 0%, #1a8a6a 48%, #4aa35a 100%);
-  }
-  .welcome .col-l { position: absolute; left: 12mm; top: 10mm; width: 268mm; }
-  .welcome .no1 { color: var(--yellow); font-size: 28pt; line-height: 1; }
-  .welcome .no1-s { color: var(--yellow); font-size: 8.4pt; font-weight: 600; max-width: 118mm; margin: 2mm 0 4mm; }
-  .welcome .bldg {
-    width: 168mm; height: 78mm; object-fit: cover; display: block;
-  }
-  .glance {
-    position: absolute; left: 188mm; top: 10mm; width: 88mm;
-  }
-  .glance h3 { color: var(--yellow); font-size: 13pt; margin-bottom: 3mm; }
-  .glance li { color: #fff; font-size: 8.1pt; font-weight: 500; }
-  .glance li::before { color: #fff; }
-  .study {
-    position: absolute; left: 12mm; bottom: 8mm;
-    font-size: 42pt; line-height: 0.86; letter-spacing: -0.02em;
-  }
-  .welcome .col-r { position: absolute; left: 310mm; top: 12mm; right: 14mm; }
-  .welcome .col-r h2 { color: var(--yellow); font-size: 22pt; max-width: 250mm; }
-  .welcome .col-r p { margin-top: 4mm; font-size: 9.2pt; line-height: 1.38; max-width: 248mm; }
-  .welcome .stu {
-    margin-top: 6mm; width: 248mm; height: 108mm; object-fit: cover; object-position: center 20%;
-  }
-
-  /* P4 CITY */
-  .city { background: #041018; }
-  .city-l, .city-r { position: absolute; top: 0; bottom: 0; }
-  .city-l { left: 0; width: 50%; background: url("assets/p4-left.jpg") center / cover no-repeat; }
-  .city-r { right: 0; width: 50%; background: url("assets/p4-street.jpg") center 30% / cover no-repeat; }
-  .city .band {
-    position: absolute; left: 0; top: 0; width: 92mm; height: 58mm;
-    background: var(--lime);
-    clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%);
-  }
-  .city .band-2 {
-    position: absolute; left: 0; bottom: 0; width: 70mm; height: 28mm;
-    background: var(--lime);
-  }
-  .city .band-3 {
-    position: absolute; left: 0; top: 78mm; width: 118mm; height: 22mm;
-    background: #0aa3a0;
-  }
-  .city .facts {
-    position: absolute; right: 16mm; top: 10mm; width: 118mm;
-  }
-  .city .facts li { color: #fff; font-size: 9.4pt; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
-  .city h2 {
-    position: absolute; left: 14mm; bottom: 12mm; right: 14mm;
-    font-size: 34pt; line-height: 0.9; color: #fff;
-    text-shadow: 0 2px 16px rgba(0,0,0,.45);
-  }
-  .city h2 em { font-style: normal; font-size: 46pt; }
-
-  /* P5 CAMPUS */
-  .campus { background: #123 url("assets/p5-campus.jpg") center 45% / cover no-repeat; }
-  .campus .diag {
-    position: absolute; left: 0; top: 0; bottom: 0; width: 250mm;
-    background: #0b8f8c;
-    clip-path: polygon(0 0, 88% 0, 58% 100%, 0 100%);
-  }
-  .campus .copy { position: absolute; left: 14mm; top: 16mm; width: 168mm; z-index: 2; }
-  .campus h2 { font-size: 32pt; line-height: 0.95; }
-  .campus p { margin-top: 6mm; color: var(--yellow); font-weight: 700; font-size: 10.2pt; line-height: 1.38; }
-
-  /* P6 LANGUAGE */
-  .lang { background: #08304a; }
-  .lang .c1 {
-    position: absolute; left: 0; top: 0; bottom: 0; width: 38%;
-    background: var(--cyan);
-    clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
-  }
-  .lang .c2 {
-    position: absolute; left: 28%; top: 0; bottom: 0; width: 36%;
-    background: var(--navy);
-    clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
-  }
-  .lang .photo {
-    position: absolute; right: 0; top: 0; bottom: 0; width: 48%;
-    background: url("assets/p6-workshop.jpg") center 40% / cover no-repeat;
-  }
-  .lang .copy { position: absolute; left: 12mm; top: 14mm; width: 300mm; z-index: 3; }
-  .lang h2 { font-size: 30pt; max-width: 280mm; }
-  .lang p { margin-top: 5mm; max-width: 210mm; font-size: 9.4pt; line-height: 1.36; }
-  .lang .hours {
-    position: absolute; right: 22mm; bottom: 10mm; z-index: 3;
-    font-size: 78pt; line-height: .8; color: transparent;
-    -webkit-text-stroke: 1.4px #fff;
-  }
-  .lang .hours span { display: block; font-size: 11pt; -webkit-text-stroke: 0; color: var(--lime); letter-spacing: .12em; }
-
-  /* P7 COURSES */
-  .courses { background: #123 url("assets/p7-indoor.jpg") center 30% / cover no-repeat; }
-  .courses .veil {
-    position: absolute; inset: 0;
-    background:
-      linear-gradient(90deg, rgba(8,54,110,.55) 0%, rgba(8,54,110,.15) 42%, rgba(18,90,170,.42) 100%);
-  }
-  .courses .poly {
-    position: absolute; right: 0; top: 0; bottom: 0; width: 58%;
-    background: rgba(12, 78, 168, .48);
-    clip-path: polygon(28% 0, 100% 0, 100% 100%, 8% 100%);
-  }
-  .courses .copy { position: absolute; left: 14mm; top: 12mm; right: 16mm; z-index: 3; }
-  .courses h2 { font-size: 28pt; }
-  .courses .grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 18mm;
-    margin-top: 8mm; max-width: 320mm;
-  }
-  .courses .grid li { color: #fff; font-size: 10pt; font-weight: 600; }
-
-  /* P8 STATS */
-  .stats {
-    background: linear-gradient(115deg, #2a1f6e 0%, #6a3a9a 22%, #d45a6a 42%, #f0a03a 62%, #3a6aa8 82%, #5a4a9a 100%);
-  }
-  .stats .bands {
-    position: absolute; inset: 0;
-    background: repeating-linear-gradient(
-      108deg,
-      transparent 0 38mm,
-      rgba(255,255,255,.06) 38mm 40mm
-    );
-  }
-  .stats .copy { position: absolute; inset: 12mm 14mm 12mm 14mm; z-index: 2; display: flex; gap: 10mm; }
-  .stats h2 { font-size: 28pt; max-width: 150mm; line-height: .95; }
-  .stats .left { width: 200mm; }
-  .stats .left li { font-size: 9.2pt; font-weight: 600; }
-  .stats .left li b { color: var(--yellow); }
-  .stats .nums { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 10mm; align-content: center; }
-  .stats .n { font-size: 42pt; line-height: .85; }
-  .stats .nl { color: var(--yellow); font-size: 8.6pt; letter-spacing: .08em; margin-bottom: 1.5mm; }
-  .stats .ns { font-size: 8pt; font-weight: 500; max-width: 88mm; }
-
-  /* P9 SPECIAL */
-  .spec { background: #0a2a55; }
-  .spec .poly {
-    position: absolute; left: 0; top: 0; bottom: 0; width: 52%;
-    background:
-      linear-gradient(160deg, #0a6ea8 0%, #0b4a8a 55%, #08366a 100%);
-    clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%);
-  }
-  .spec .photo {
-    position: absolute; right: 0; top: 0; bottom: 0; width: 58%;
-    background: url("assets/p9-camino.jpg") center 40% / cover no-repeat;
-  }
-  .spec .copy { position: absolute; left: 14mm; top: 12mm; width: 250mm; z-index: 3; }
-  .spec h2 { font-size: 28pt; max-width: 240mm; }
-  .spec p, .spec li { font-size: 9.2pt; }
-  .spec .bar {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 16mm;
-    background: #062040; display: flex; align-items: center; gap: 10mm;
-    padding: 0 14mm; font-family: Oswald, sans-serif; letter-spacing: .08em;
-    text-transform: uppercase; font-size: 11pt;
-  }
-
-  /* P10 PROFILES */
-  .prof { background: #fff; }
-  .prof-a, .prof-b { position: absolute; top: 0; bottom: 0; }
-  .prof-a { left: 0; width: 38%; background: url("assets/p10-a.jpg") center 20% / cover no-repeat; }
-  .prof-b { right: 0; width: 38%; background: url("assets/p10-b.jpg") center 40% / cover no-repeat; }
-  .prof .mid {
-    position: absolute; left: 32%; right: 32%; top: 0; bottom: 0;
-    background: var(--purple);
-    clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%);
+  /* COVER */
+  .cover .mark {
+    width: 16mm; height: 16mm; background: var(--orange); color: #fff;
     display: flex; align-items: center; justify-content: center;
-    padding: 16mm 22mm;
+    font-family: "Playfair Display", serif; font-weight: 800; font-size: 12pt;
   }
-  .prof .mid p { font-size: 10.4pt; line-height: 1.4; font-style: italic; text-align: center; }
-  .prof .cap {
-    position: absolute; bottom: 8mm; z-index: 3;
-    font-family: Oswald, sans-serif; font-size: 8.2pt; letter-spacing: .08em;
-    text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.5);
+  .cover h1 { margin-top: 28mm; font-size: 22pt; font-weight: 700; }
+  .cover h1 em { display: block; font-style: normal; font-size: 48pt; line-height: 0.92; margin: 2mm 0; }
+  .cover .sub { margin-top: 8mm; max-width: 92mm; font-size: 11pt; color: #333; }
+  .cover .foot { position: absolute; left: 16mm; bottom: 16mm; color: #8a8a8a; font-size: 8.6pt; }
+  .orb {
+    position: absolute; border-radius: 50%;
+  }
+  .cover .photo-orb {
+    position: absolute;
+    right: 18mm; top: 98mm; width: 78mm; height: 78mm;
+    border-radius: 50%;
+    background: url("assets/p10-a.jpg") center 18% / cover no-repeat;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    z-index: 2;
   }
 
-  /* P11 LIFE */
-  .life { background: #123 url("assets/p11-life.jpg") center 40% / cover no-repeat; }
-  .life .diag {
-    position: absolute; right: 0; top: 0; bottom: 0; width: 58%;
-    background: linear-gradient(180deg, rgba(194,58,124,.55), rgba(194,58,124,.82));
-    clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  /* FINDINGS */
+  .find-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 8mm; margin-top: 8mm; }
+  .find {
+    width: 82mm; height: 82mm; border-radius: 50%; background: var(--grey);
+    padding: 14mm 11mm 10mm; text-align: center;
   }
-  .life h2 { position: absolute; left: 14mm; top: 12mm; font-size: 36pt; z-index: 3; max-width: 240mm; }
-  .life .box { position: absolute; right: 16mm; top: 22mm; width: 250mm; z-index: 3; }
-  .life .box li { font-size: 10pt; font-weight: 600; }
-  .life .box p { margin-top: 5mm; font-size: 9pt; line-height: 1.38; }
+  .find h3 { font-size: 11.5pt; line-height: 1.15; margin-bottom: 2.4mm; }
+  .find p { font-size: 8.5pt; color: var(--muted); }
 
-  /* P12 APPLY */
-  .end { background: var(--green); }
-  .end .stripe {
-    position: absolute; right: 38%; top: 0; bottom: 0; width: 14mm;
-    background: var(--green-l);
-    transform: skewX(-18deg);
+  /* ORANGE PAGE */
+  .orange-pg { background: var(--orange); color: #fff; }
+  .orange-pg .running, .orange-pg .page-num { color: #fff; }
+  .orange-pg .rule-top, .orange-pg .rule-bot { background: #fff; }
+  .rec { display: flex; gap: 5mm; margin: 0 0 6mm; }
+  .rec-n { font-size: 28pt; line-height: 1; min-width: 10mm; }
+  .rec p { font-size: 10pt; padding-top: 1.5mm; }
+  .quote-orb {
+    width: 118mm; height: 118mm; border-radius: 50%; background: #fff; color: var(--ink);
+    padding: 22mm 16mm; text-align: center; margin: 4mm auto 0;
   }
-  .end .photo {
-    position: absolute; right: 0; top: 0; bottom: 0; width: 42%;
-    background: url("assets/p12-group.jpg") center 40% / cover no-repeat;
-    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  .quote-orb p { font-family: "Playfair Display", serif; font-style: italic; font-size: 11pt; line-height: 1.35; }
+  .quote-orb cite { display: block; margin-top: 4mm; font-style: normal; font-family: "Source Sans 3", sans-serif; font-size: 8.4pt; font-weight: 700; color: var(--orange); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* NUMBERS */
+  .mega { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin: 6mm 0 8mm; }
+  .mega .n { font-size: 42pt; color: var(--orange); line-height: 0.9; }
+  .mega .l { font-weight: 700; margin-top: 2mm; }
+  .mega .s { color: var(--muted); font-size: 8.8pt; margin-top: 1mm; }
+  .use {
+    background: var(--grey); border-radius: 4mm; padding: 6mm 7mm;
   }
-  .end .copy { position: absolute; left: 14mm; top: 10mm; width: 320mm; z-index: 3; }
-  .end h2 { font-size: 26pt; }
-  .end .cols { display: flex; gap: 8mm; margin-top: 6mm; }
-  .end .col { width: 72mm; }
-  .end .col h3 { font-size: 10.5pt; margin-bottom: 2mm; }
-  .end .col li { font-size: 7.6pt; font-weight: 500; margin: 0.7mm 0; }
-  .end .cta {
-    position: absolute; right: 14mm; bottom: 8mm; z-index: 4; width: 210mm; text-align: right;
+
+  /* TOC */
+  .toc { list-style: none; margin-top: 6mm; }
+  .toc li { display: flex; align-items: baseline; gap: 3mm; padding: 2.4mm 0; border-bottom: 0.25mm solid var(--line); }
+  .toc-n { color: var(--orange); width: 8mm; font-weight: 700; }
+  .arc {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 118mm;
+    background: linear-gradient(160deg, var(--gold), var(--orange));
+    border-top-left-radius: 210mm 90mm; border-top-right-radius: 210mm 90mm;
+    padding: 28mm 16mm 16mm;
+    color: #fff;
   }
-  .end .cta .gold { color: var(--yellow); font-family: Oswald, sans-serif; letter-spacing: .08em; }
+
+  /* DATA */
+  .bar-row { display: flex; align-items: center; gap: 3mm; margin: 2mm 0; }
+  .bar-lab { width: 52mm; font-size: 8.6pt; font-weight: 600; }
+  .bar { flex: 1; height: 5.4mm; background: #f3eee6; border-radius: 2mm; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--orange); border-radius: 2mm; }
+  .bar-val { width: 22mm; text-align: right; font-family: "Playfair Display", serif; font-weight: 700; color: var(--orange); }
+  .card {
+    background: var(--grey); border-radius: 3mm; padding: 4mm 4.5mm;
+  }
+  .card h3 { font-size: 13pt; }
+  .card .meta { color: var(--orange); font-weight: 700; font-size: 8pt; letter-spacing: 0.06em; text-transform: uppercase; margin: 1mm 0 1.6mm; }
+  .photo { width: 100%; object-fit: cover; display: block; }
+  .caption { font-size: 7.6pt; color: #8a8a8a; margin-top: 1.4mm; }
+  .chip { display: inline-block; background: var(--orange); color: #fff; font-size: 7.4pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 1mm 2.4mm; border-radius: 8mm; }
+  .reason { display: flex; gap: 3mm; margin: 0 0 2.2mm; }
+  .reason b { color: var(--orange); font-family: "Playfair Display", serif; font-size: 13pt; min-width: 7mm; }
+  .step { display: flex; gap: 3mm; margin-bottom: 3.2mm; }
+  .step .n {
+    width: 8mm; height: 8mm; border-radius: 50%; background: var(--orange); color: #fff;
+    font-family: "Playfair Display", serif; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
 </style>
 </head>
 <body>
 
 <!-- 1 COVER -->
 <section class="page cover">
-  <div class="cover-back">
-    <div class="wm">español<br>compostela<br>camino</div>
-    <div class="seal" style="left:16mm;top:10mm;right:auto;bottom:auto;color:var(--red)">CI</div>
-    <h2>We can’t wait<br>to meet you.</h2>
-    <div class="blk"><b>Visit</b><p>https://www.cursosinternacionales.usc.es/</p></div>
-    <div class="blk"><b>Apply now</b><p>https://admin.cursosinternacionales.usc.es</p></div>
-    <div class="blk"><b>Contact us</b><p>cursos.internacionales@usc.es<br>+34 881 814 423</p></div>
+  <div class="inner">
+    <div class="mark">CI</div>
+    <h1>From<br><em>Santiago</em><br>to the World</h1>
+    <p class="sub">Aprende o perfecciona el español en la Universidad de Santiago de Compostela: lengua, cultura y el Camino, con más de 70 años formando a estudiantes de todo el mundo.</p>
+    <p class="foot">Cursos Internacionales USC · Guía de programas 2026<br>cursosinternacionales.usc.es</p>
   </div>
-  <div class="cover-front">
-    <div class="brand">USC</div>
-    <div class="sub">Cursos Internacionales</div>
-    <div class="for">For international students</div>
-  </div>
-  <div class="seal">CI</div>
+  <div class="orb grad" style="right:18mm;top:14mm;width:36mm;height:36mm"></div>
+  <div class="orb grad" style="right:58mm;top:14mm;width:36mm;height:36mm"></div>
+  <div class="orb grad" style="right:18mm;top:54mm;width:36mm;height:36mm"></div>
+  <div class="orb grad" style="right:58mm;top:54mm;width:36mm;height:36mm"></div>
+  <div class="photo-orb"></div>
+  <div class="orb" style="right:18mm;bottom:16mm;width:36mm;height:36mm;background:#eeeae4"></div>
+  <div class="orb" style="right:58mm;bottom:16mm;width:36mm;height:36mm;background:#eeeae4"></div>
+  <div class="orb" style="right:18mm;bottom:56mm;width:36mm;height:36mm;background:#eeeae4"></div>
+  <div class="orb" style="right:58mm;bottom:56mm;width:36mm;height:36mm;background:#eeeae4"></div>
+  <div class="rule-bot"></div>
 </section>
 
-<!-- 2 IDENTITY -->
-<section class="page ident">
-  <div class="ident-pattern"></div>
-  <div class="ident-seals">
-    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<!-- 2 KEY FINDINGS -->
+<section class="page">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner">
+    <h2 class="title">Lo esencial</h2>
+    <p class="lede">Seis claves de Cursos Internacionales de la USC, extraídas de la web oficial: programas de español para extranjeros en una universidad de cinco siglos, en la meta del Camino.</p>
+    <div class="find-grid">
+      <article class="find"><h3>Más de 70 años de español</h3><p>Desde 1940 organizamos cursos para estudiantes internacionales, con rigor académico e inmersión cultural.</p></article>
+      <article class="find"><h3>23 nacionalidades en el aula</h3><p>Vienen a aprender español con nosotros. El aula es internacional; Santiago, hospitalaria y a escala humana.</p></article>
+      <article class="find"><h3>Máximo 15 alumnos</h3><p>Niveles A1–C2 según el MCERL. Prueba de nivel el primer día. 20 horas semanales: lengua + taller.</p></article>
+      <article class="find"><h3>Un idioma de futuro</h3><p>Lengua de más de 470 millones de personas y la segunda más demandada: 21 millones de estudiantes.</p></article>
+      <article class="find"><h3>Ciudad Patrimonio</h3><p>Santiago es acogedora, segura y verde. Casco histórico, gastronomía gallega y vida cultural constante.</p></article>
+      <article class="find"><h3>Meta del Camino</h3><p>Primer Itinerario Cultural Europeo. Aquí la lengua se estudia junto a la historia y la hospitalidad.</p></article>
+    </div>
   </div>
-  <div class="ident-photo"></div>
-  <div class="seal">CI</div>
+  <div class="circles-foot"><i style="left:0"></i><i style="left:18mm"></i><i style="left:36mm"></i><i style="left:54mm"></i></div>
+  <div class="rule-bot"></div>
+  <div class="page-num l">2</div>
 </section>
 
-<!-- 3 WELCOME -->
-<section class="page welcome">
-  <div class="col-l">
-    <div class="no1">70+ years</div>
-    <p class="no1-s">Cursos Internacionales de la USC organiza programas de español para extranjeros desde 1940, en una de las universidades más antiguas de Europa.</p>
-    <img class="bldg" src="assets/p3-building.jpg" alt="Patrimonio de la USC" />
+<!-- 3 RECOMMENDATIONS -->
+<section class="page orange-pg">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner">
+    <h2 class="title" style="color:#fff;margin-bottom:7mm">Recomendaciones</h2>
+    <div class="rec"><div class="rec-n">1</div><p>Elige el curso que encaje con tu calendario: verano, otoño, primavera o semestre académico, desde 2 semanas.</p></div>
+    <div class="rec"><div class="rec-n">2</div><p>Combina la clase de la mañana con el programa cultural de la tarde: catedral, mercado, tapas, talleres y excursiones.</p></div>
+    <div class="rec"><div class="rec-n">3</div><p>Si buscas una experiencia 360º, recorre un tramo del Camino con profesorado de la USC: aulas itinerantes incluidas.</p></div>
+    <div class="rec"><div class="rec-n">4</div><p>Quédate en residencia, familia o piso compartido. La oficina gestiona el alojamiento desde el día anterior al curso.</p></div>
+    <div class="quote-orb">
+      <p>“Me decidí a estudiar español con Cursos Internacionales de la USC después de haber hecho el Camino tres veces y, a pesar de la lluvia, seguramente lo haga una cuarta vez porque yo sentiré morriña de Santiago cuando vuelva a Japón.”</p>
+      <cite>Kenta Kondo · Japón</cite>
+    </div>
   </div>
-  <div class="glance">
-    <h3>At a glance</h3>
-    <ul class="plus-list">
-      <li>Fundada: USC, s. XV</li>
-      <li>Cursos de español: desde 1940</li>
-      <li>Tipo: universidad pública</li>
-      <li>Niveles: A1–C2 (MCERL)</li>
-      <li>Máx. 15 alumnos / clase</li>
-      <li>Ciudad: Santiago de Compostela</li>
-    </ul>
-  </div>
-  <div class="study">Study at<br>USC</div>
-  <div class="col-r">
-    <h2>Welcome and let’s start!</h2>
-    <p>Sumérgete en un idioma apasionante: el español es vida. Aprende o perfecciona la lengua en la Universidad de Santiago de Compostela —tradición, modernidad y la meta del Camino— con grupos reducidos, diploma, créditos ECTS y una ciudad Patrimonio de la Humanidad.</p>
-    <img class="stu" src="assets/p3-students.jpg" alt="Estudiantes internacionales" />
-  </div>
-  <div class="seal">CI</div>
+  <div class="rule-bot"></div>
+  <div class="page-num r">3</div>
 </section>
 
-<!-- 4 SANTIAGO -->
-<section class="page city">
-  <div class="city-l"></div>
-  <div class="city-r"></div>
-  <div class="band"></div>
-  <div class="band-2"></div>
-  <div class="band-3"></div>
-  <ul class="plus-list facts">
-    <li>Una ciudad verde y segura</li>
-    <li>Patrimonio de la Humanidad</li>
-    <li>Meta del Camino de Santiago</li>
-    <li>Gastronomía y vida cultural</li>
-    <li>Universidad con cinco siglos</li>
-  </ul>
-  <h2>Santiago — the <em>best</em> of<br>heritage <em>&amp; life</em></h2>
-  <div class="seal">CI</div>
+<!-- 4 NUMBERS -->
+<section class="page">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner">
+    <h2 class="title" style="max-width:150mm">Aprende con criterio, en una universidad con cinco siglos</h2>
+    <div class="mega">
+      <div><div class="n">70+</div><div class="l">años de cursos de español</div><div class="s">Experiencia continua desde 1940 organizando programas para estudiantes de todo el mundo.</div></div>
+      <div><div class="n">23</div><div class="l">nacionalidades en el aula</div><div class="s">Un entorno internacional para practicar el español dentro y fuera de clase.</div></div>
+      <div><div class="n">15</div><div class="l">alumnos máximo por grupo</div><div class="s">Grupos reducidos, materiales propios y diploma acreditativo con créditos ECTS.</div></div>
+      <div><div class="n">20</div><div class="l">horas de clase / semana</div><div class="s">Mañana: lengua + taller. Tarde: cultura. Sábado: excursión opcional.</div></div>
+    </div>
+    <div style="display:flex;gap:6mm;align-items:stretch">
+      <div class="use" style="flex:1">
+        <h3 class="serif" style="font-size:15pt;margin-bottom:3mm">Qué incluye estudiar con nosotros</h3>
+        <ul style="margin-left:4.5mm;color:var(--muted);font-size:9.4pt">
+          <li>Diploma acreditativo y créditos ECTS</li>
+          <li>Actividades culturales y gestión de alojamiento</li>
+          <li>Seguro, tutorías y personal de apoyo</li>
+          <li>Bibliotecas, wifi e instalaciones deportivas USC</li>
+          <li>Niveles A1–C2 (MCERL e Instituto Cervantes)</li>
+          <li>Programas a medida para universidades extranjeras</li>
+        </ul>
+        <p style="margin-top:3mm;color:var(--orange);font-weight:700;font-size:8.6pt;letter-spacing:.06em;text-transform:uppercase">cursos.internacionales@usc.es</p>
+      </div>
+      <div style="width:78mm">
+        <img class="photo" src="assets/p3-students.jpg" alt="Estudiantes internacionales" style="height:92mm;border-radius:50%;object-position:center 20%" />
+        <p class="caption" style="text-align:center">Estudiantes internacionales en Santiago.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rule-bot"></div>
+  <div class="page-num l">4</div>
 </section>
 
-<!-- 5 UNIVERSITY / CITY / WAY -->
-<section class="page campus">
-  <div class="diag"></div>
-  <div class="copy">
-    <h2>A university.<br>A city.<br>A way.</h2>
-    <p>La USC tiene más de cinco siglos de historia y una solidez académica que la convierten en referente. Santiago es acogedora, segura y verde: soportales, gárgolas, el Mercado de Abastos y una vida cultural constante. El Camino de Santiago —Primer Itinerario Cultural Europeo— conduce hasta la Catedral. Aquí la lengua se estudia, se camina y se comparte mesa.</p>
+<!-- 5 CONTENTS -->
+<section class="page">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner" style="padding-bottom:0">
+    <h2 class="title">Contents</h2>
+    <ol class="toc">
+      <li><span class="toc-n">2</span><span>Lo esencial</span></li>
+      <li><span class="toc-n">3</span><span>Recomendaciones</span></li>
+      <li><span class="toc-n">4</span><span>Cifras y propuesta</span></li>
+      <li><span class="toc-n">6</span><span>Lengua y cultura</span></li>
+      <li><span class="toc-n">7</span><span>Aula, horarios y tasas</span></li>
+      <li><span class="toc-n">8</span><span>Español con fines específicos</span></li>
+      <li><span class="toc-n">9</span><span>El Camino de Santiago</span></li>
+      <li><span class="toc-n">10</span><span>Experiencia 360º</span></li>
+      <li><span class="toc-n">11</span><span>Universidad, ciudad y 10 razones</span></li>
+      <li><span class="toc-n">12</span><span>Matrícula y contacto</span></li>
+    </ol>
   </div>
-  <span class="plus outline" style="right:28mm;top:8mm;font-size:42pt">+</span>
-  <div class="seal">CI</div>
+  <img src="assets/p5-campus.jpg" alt="Excursión" style="position:absolute;left:0;right:0;top:148mm;height:62mm;object-fit:cover;width:100%" />
+  <div class="arc">
+    <h3 class="serif" style="font-size:16pt;max-width:150mm;margin-bottom:3mm">¿Qué programa encaja con tu nivel, tu calendario y tu manera de viajar?</h3>
+    <p style="max-width:158mm;font-size:9.4pt">Cursos de distinta duración y contenido: Camino, DELE, formación de profesores, español con fines específicos y programas a medida para universidades extranjeras.</p>
+  </div>
+  <div class="page-num r" style="color:#fff;z-index:2">5</div>
 </section>
 
 <!-- 6 LANGUAGE -->
-<section class="page lang">
-  <div class="c1"></div>
-  <div class="c2"></div>
-  <div class="photo"></div>
-  <div class="copy">
-    <h2>Language &amp; culture</h2>
-    <p>Cursos de lengua y cultura según el MCERL y el Plan Curricular del Instituto Cervantes. Mínimo 2 semanas. Incluyen diploma, créditos ECTS, material y actividades culturales. Mañana: lunes a viernes, 09:15–14:00 (3 h de lengua + 1 h de taller). Tarde: ocio y cultura.</p>
-    <ul class="plus-list" style="margin-top:5mm;max-width:210mm">
-      <li>Verano · jun–sep · 2 a 16 semanas · desde 451 €</li>
-      <li>Otoño · oct–dic · 2 a 12 semanas · desde 377 €</li>
-      <li>Primavera · ene–may · 2 a 20 semanas</li>
-      <li>Semestre académico · 13 semanas · ene–may</li>
-    </ul>
-  </div>
-  <div class="hours">20<span>hours / week</span></div>
-  <span class="plus" style="left:18mm;bottom:10mm;font-size:28pt">+</span>
-  <div class="seal">CI</div>
-</section>
-
-<!-- 7 CHOOSE -->
-<section class="page courses">
-  <div class="veil"></div>
-  <div class="poly"></div>
-  <div class="copy">
-    <h2>Choose your course</h2>
-    <ul class="plus-list grid">
-      <li>Lengua y cultura: verano, otoño, primavera, semestre</li>
-      <li>Español en el ámbito universitario · 3 semanas · ene</li>
-      <li>Ciencias de la salud · 4 semanas · jul · mín. B2 · 1.800 €</li>
-      <li>Negocios · 4 semanas · jul · mín. B1</li>
-      <li>Preparación DELE · 15 h · B1, B2, C1</li>
-      <li>El Camino: 1 semana USC + 1 semana en ruta</li>
-      <li>Español para hospitaleros · 1 semana · jun / oct</li>
-      <li>Programas del Camino para universidades extranjeras</li>
-      <li>Formación ELE: lengua, cultura y Camino · 3 sem. · jul</li>
-      <li>Música, imagen y palabra en el aula de ELE · ago</li>
-      <li>Formación inicial de profesores de ELE · jul</li>
-      <li>Español en el Camino (menores 18) y para seniors (50+)</li>
-    </ul>
-  </div>
-  <span class="plus outline" style="left:40%;bottom:8mm;font-size:64pt">+</span>
-  <div class="seal">CI</div>
-</section>
-
-<!-- 8 NUMBERS -->
-<section class="page stats">
-  <div class="bands"></div>
-  <div class="copy">
-    <div class="left">
-      <h2>A language<br>of the future</h2>
-      <ul class="plus-list" style="margin-top:6mm">
-        <li>El español es la lengua de más de <b>470 millones</b> de personas</li>
-        <li>Segunda lengua más demandada: <b>21 millones</b> de estudiantes</li>
-        <li>Alumnos de <b>23 nacionalidades</b> vienen a aprender con nosotros</li>
-        <li>Diploma acreditativo, <b>créditos ECTS</b> y materiales propios</li>
-        <li>Seguro, tutorías, wifi, bibliotecas e instalaciones deportivas USC</li>
-      </ul>
+<section class="page">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner">
+    <div class="kicker">Lengua y cultura</div>
+    <h2 class="title">Cuatro temporadas para estudiar español</h2>
+    <p class="lede">Según el MCERL y el Plan Curricular del Instituto Cervantes. Mínimo 2 semanas. Incluyen diploma, ECTS, material y actividades culturales.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:6mm 0">
+      <div class="card"><h3>Verano</h3><div class="meta">Jun – Sep · 2 a 16 semanas</div><p style="font-size:8.8pt;color:var(--muted)">Inicio 2026: 31 ago · 14 sep. 20 h/semana. Cultura 2 tardes por semana.</p></div>
+      <div class="card"><h3>Otoño</h3><div class="meta">Oct – Dic · 2 a 12 semanas</div><p style="font-size:8.8pt;color:var(--muted)">Inicio 2026: 28 sep · 5 nov. Nivel inicial solo el 28 de septiembre.</p></div>
+      <div class="card"><h3>Primavera</h3><div class="meta">Ene – May · 2 a 20 semanas</div><p style="font-size:8.8pt;color:var(--muted)">La temporada más larga. Misma estructura de mañana + cultura.</p></div>
+      <div class="card"><h3>Semestre</h3><div class="meta">Ene – May · 13 semanas</div><p style="font-size:8.8pt;color:var(--muted)">Inmersión académica completa, con el ritmo de un semestre USC.</p></div>
     </div>
-    <div class="nums">
-      <div><div class="nl">Years of Spanish courses</div><div class="n">70+</div><p class="ns">Experiencia continua desde 1940.</p></div>
-      <div><div class="nl">Nationalities in class</div><div class="n">23</div><p class="ns">Un aula internacional en una ciudad a escala humana.</p></div>
-      <div><div class="nl">Students per group</div><div class="n">15</div><p class="ns">Máximo. Prueba de nivel el primer día. A1–C2.</p></div>
-      <div><div class="nl">Hours each week</div><div class="n">20</div><p class="ns">Lengua por la mañana. Cultura por la tarde.</p></div>
-    </div>
+    <div class="bar-row"><div class="bar-lab">Horas / semana</div><div class="bar"><i style="width:80%"></i></div><div class="bar-val">20 h</div></div>
+    <div class="bar-row"><div class="bar-lab">Niveles MCERL</div><div class="bar"><i style="width:100%"></i></div><div class="bar-val">A1–C2</div></div>
+    <div class="bar-row"><div class="bar-lab">Alumnos / aula</div><div class="bar"><i style="width:38%"></i></div><div class="bar-val">máx. 15</div></div>
+    <div class="bar-row"><div class="bar-lab">Reserva de plaza</div><div class="bar"><i style="width:45%"></i></div><div class="bar-val">200 €</div></div>
+    <img class="photo" src="assets/p7-indoor.jpg" alt="Visita universitaria" style="height:62mm;margin-top:5mm" />
+    <p class="caption">Visita al patrimonio de la universidad: tradición y aula contemporánea.</p>
   </div>
-  <span class="plus outline" style="left:46%;bottom:10mm;font-size:48pt">+</span>
-  <div class="seal">CI</div>
+  <div class="rule-bot"></div>
+  <div class="page-num l">6</div>
 </section>
 
-<!-- 9 CAMINO / SPECIAL -->
-<section class="page spec">
-  <div class="poly"></div>
-  <div class="photo"></div>
-  <div class="copy">
-    <h2>The Way of St. James<br>&amp; Spanish for your field</h2>
-    <p style="margin:4mm 0 4mm;max-width:220mm">Una semana en la USC y otra en el Camino: lengua, historia, arte y hospitalidad. Nivel mínimo B1. Incluye alojamiento, comidas, autobús de apoyo y diploma. Mayo (Camino Portugués por la Costa) y septiembre (Camino Primitivo). Reserva 350 € · 1.500 € / 2 semanas.</p>
-    <ul class="plus-list" style="max-width:220mm">
-      <li>Salud: 40 h teóricas + 50 h de prácticas clínicas · 29 jun–24 jul 2026</li>
-      <li>Negocios: negociación, protocolo y visitas a empresas gallegas</li>
-      <li>DELE: 15 horas, una semana antes de cada convocatoria</li>
-      <li>Cursos a medida para universidades extranjeras</li>
-    </ul>
-  </div>
-  <div class="bar"><span>Walk the Camino</span><span>Study the language</span><span>Live the hospitality</span></div>
-  <span class="plus" style="right:16mm;top:8mm;font-size:28pt">+</span>
-  <div class="seal">CI</div>
-</section>
-
-<!-- 10 TESTIMONIAL -->
-<section class="page prof">
-  <div class="prof-a"></div>
-  <div class="prof-b"></div>
-  <div class="mid">
-    <div>
-      <p>“Me decidí a estudiar español con Cursos Internacionales de la USC después de haber hecho el Camino tres veces y, a pesar de la lluvia, seguramente lo haga una cuarta vez porque yo sentiré morriña de Santiago cuando vuelva a Japón.”</p>
-      <p style="margin-top:5mm;font-style:normal;font-family:Oswald,sans-serif;letter-spacing:.1em;font-size:9pt">Kenta Kondo · Japón</p>
-    </div>
-  </div>
-  <div class="cap" style="left:8mm">Student life · Santiago</div>
-  <div class="cap" style="right:28mm">Community · 360°</div>
-  <div class="seal">CI</div>
-</section>
-
-<!-- 11 LIFE 360 -->
-<section class="page life">
-  <div class="diag"></div>
-  <h2>Work hard<br>play hard <span style="font-weight:400">+</span></h2>
-  <div class="box">
-    <ul class="plus-list">
-      <li>Residencia universitaria · 20–27 € / noche · jun–ago</li>
-      <li>Familias · 30–39 € / noche · todo el año</li>
-      <li>Pisos compartidos · desde 18 € / día</li>
-      <li>Programa cultural: catedral, mercado, tapas, talleres</li>
-      <li>Prácticas, voluntariado e intercambio lingüístico</li>
-      <li>Excursiones por Galicia y el Camino</li>
-    </ul>
-    <p>Queremos que esta pequeña gran ciudad se convierta en tu hogar. La oficina gestiona el alojamiento desde el día anterior al curso hasta el día siguiente al final. Hay siempre algo que hacer: visitas, tertulias, cocina, baile, deporte y sábados de excursión.</p>
-  </div>
-  <div class="seal">CI</div>
-</section>
-
-<!-- 12 PROGRAMS + APPLY -->
-<section class="page end">
-  <div class="stripe"></div>
-  <div class="photo"></div>
-  <div class="copy">
-    <h2>Our programs 2026</h2>
-    <div class="cols">
-      <div class="col">
-        <h3>Language &amp; culture</h3>
-        <ul class="plus-list">
-          <li>Verano 2–16 sem.</li>
-          <li>Otoño 2–12 sem.</li>
-          <li>Primavera 2–20 sem.</li>
-          <li>Semestre 13 sem.</li>
+<!-- 7 RATES -->
+<section class="page">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner">
+    <div class="kicker">Aula, horarios y tasas</div>
+    <h2 class="title">Lengua por la mañana.<br>Cultura por la tarde.</h2>
+    <img class="photo" src="assets/p6-workshop.jpg" alt="Taller cultural" style="height:52mm;margin:5mm 0 4mm" />
+    <div style="display:flex;gap:7mm">
+      <div style="flex:1">
+        <h3 class="serif" style="font-size:14pt;margin-bottom:2mm">Contenidos</h3>
+        <p style="color:var(--muted);font-size:9pt;margin-bottom:2mm">Lengua española según el MCERL, con talleres que cambian según la temporada:</p>
+        <ul style="margin-left:4mm;font-size:9.1pt">
+          <li>Prácticas comunicativas, lectura y debate</li>
+          <li>Descubre Santiago · Imágenes de Galicia</li>
+          <li>Música, imagen y palabra · Cine español</li>
+          <li>El Camino: historia y actualidad</li>
+          <li>Español de los negocios y de la salud</li>
+          <li>Preparación DELE (otoño)</li>
         </ul>
+        <p style="margin-top:3mm;font-size:8.8pt;color:var(--muted)">Horario: lun–vie 09:15–14:00. Sábado, excursión opcional. Actividades: ciudad monumental, tapas, senderismo, baile, cocina y deporte.</p>
       </div>
-      <div class="col">
-        <h3>Specific purposes</h3>
-        <ul class="plus-list">
-          <li>Ámbito universitario</li>
-          <li>Ciencias de la salud</li>
-          <li>Negocios</li>
-          <li>Preparación DELE</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>Camino &amp; ELE</h3>
-        <ul class="plus-list">
-          <li>Formación y experiencia</li>
-          <li>Hospitaleros</li>
-          <li>Profesorado ELE</li>
-          <li>Seniors / menores 18</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>10 reasons</h3>
-        <ul class="plus-list">
-          <li>70+ años de cursos</li>
-          <li>A1–C2 y máx. 15 / aula</li>
-          <li>Profesorado experto</li>
-          <li>Meta del Camino</li>
-        </ul>
+      <div style="width:78mm;background:var(--orange);color:#fff;padding:5mm 5.5mm">
+        <div class="kicker" style="color:#fff;margin-bottom:3mm">Tasas 2026</div>
+        <table style="width:100%;border-collapse:collapse;font-size:9pt">
+          <tr><td style="padding:1.5mm 0;border-bottom:0.2mm solid rgba(255,255,255,.25)">Verano · 2 semanas</td><td style="text-align:right;font-family:Playfair Display,serif">451 €</td></tr>
+          <tr><td style="padding:1.5mm 0;border-bottom:0.2mm solid rgba(255,255,255,.25)">Verano · 4 semanas</td><td style="text-align:right;font-family:Playfair Display,serif">800 €</td></tr>
+          <tr><td style="padding:1.5mm 0;border-bottom:0.2mm solid rgba(255,255,255,.25)">Verano · 8 semanas</td><td style="text-align:right;font-family:Playfair Display,serif">1.312 €</td></tr>
+          <tr><td style="padding:1.5mm 0;border-bottom:0.2mm solid rgba(255,255,255,.25)">Verano · 16 semanas</td><td style="text-align:right;font-family:Playfair Display,serif">2.296 €</td></tr>
+          <tr><td style="padding:1.5mm 0;border-bottom:0.2mm solid rgba(255,255,255,.25)">Otoño · 2 / 12 sem.</td><td style="text-align:right;font-family:Playfair Display,serif">377 / 1.591 €</td></tr>
+          <tr><td style="padding:1.5mm 0">Reserva de plaza</td><td style="text-align:right;font-family:Playfair Display,serif">200 €</td></tr>
+        </table>
+        <p style="margin-top:3mm;font-size:7.6pt;color:#ffe8d2">Pago 15 días antes. Cancelación: 100 € (≥15 días) o 200 € (&lt;15 días). Iniciado el curso, no hay devolución.</p>
       </div>
     </div>
   </div>
-  <div class="cta">
-    <div class="gold">Apply now · 15 days before start</div>
-    <p style="margin-top:2mm;font-size:8.6pt;line-height:1.4">Avda. das Ciencias 3, chalet 2 · Campus Vida · 15782 Santiago de Compostela<br>
-    cursos.internacionales@usc.es · +34 881 814 423 · cursosinternacionales.usc.es<br>
-    ABANCA · IBAN ES81 2080 0388 2330 4000 1154 · BIC CAGLESMMXXX</p>
+  <div class="rule-bot"></div>
+  <div class="page-num r">7</div>
+</section>
+
+<!-- 8 SPECIFIC -->
+<section class="page">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner">
+    <div class="kicker">Español con fines específicos</div>
+    <h2 class="title">El español del hospital, de la empresa y de la universidad</h2>
+    <p class="lede">Programas intensivos para un contexto profesional o académico concreto. Diploma, ECTS, material y actividades culturales.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:5mm 0">
+      <article class="card"><h3>Ciencias de la salud</h3><div class="meta">4 semanas · julio · mín. B2</div><p style="font-size:8.6pt;color:var(--muted)">29 jun – 24 jul 2026. 40 h teóricas + 50 h de prácticas clínicas tuteladas. Para 2.º curso o superior de medicina, enfermería, fisioterapia o neurociencia.</p><p class="serif" style="margin-top:2mm;color:var(--orange);font-size:13pt">1.800 €</p></article>
+      <article class="card"><h3>Negocios</h3><div class="meta">4 semanas · julio · mín. B1</div><p style="font-size:8.6pt;color:var(--muted)">Lenguaje económico, negociación y protocolo. Visitas a empresas gallegas. Prácticas opcionales no remuneradas.</p><p class="serif" style="margin-top:2mm;color:var(--orange);font-size:12pt">Inscripción 200 € · 1.400 €</p></article>
+      <article class="card"><h3>Ámbito universitario</h3><div class="meta">3 semanas · enero</div><p style="font-size:8.6pt;color:var(--muted)">Géneros académicos, exposición oral y escritura formal para llegar a un campus hispanohablante.</p></article>
+      <article class="card"><h3>Preparación DELE</h3><div class="meta">15 horas · 1 semana antes</div><p style="font-size:8.6pt;color:var(--muted)">Entrenamiento B1, B2 y C1. Matrícula del examen a partir del 1 de febrero. Próxima referencia: 16 oct.</p></article>
+    </div>
+    <div style="display:flex;gap:5mm;align-items:stretch">
+      <img class="photo" src="assets/p9-group.jpg" alt="Reunión informativa" style="width:88mm;height:72mm" />
+      <div class="card" style="flex:1">
+        <div class="kicker">En el curso de salud</div>
+        <ul style="margin:2mm 0 0 4mm;font-size:9pt;color:var(--muted)">
+          <li>Desenvolverte en hospital y atención primaria</li>
+          <li>Léxico de anatomía, síntomas y tratamientos</li>
+          <li>Informes, fichas y exposiciones</li>
+          <li>El sistema sanitario español</li>
+        </ul>
+        <p style="margin-top:3mm;font-size:8.6pt;color:var(--ink)">Conferencias de Medicina y del SERGAS. Un tutor académico supervisa el progreso con el centro médico.</p>
+      </div>
+    </div>
   </div>
-  <span class="plus" style="right:18mm;top:8mm;font-size:26pt">+</span>
-  <div class="seal">CI</div>
+  <div class="rule-bot"></div>
+  <div class="page-num l">8</div>
+</section>
+
+<!-- 9 CAMINO -->
+<section class="page">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner">
+    <div class="kicker">El Camino de Santiago</div>
+    <h2 class="title">Una semana en la USC.<br>Otra, en el Camino.</h2>
+    <p class="lede">Programa experiencial: lengua, historia, arte, cultura y hospitalidad. Nivel mínimo B1. Incluye alojamiento, comidas, autobús de apoyo y diploma.</p>
+    <div style="display:flex;gap:5mm;margin:5mm 0">
+      <div style="flex:1">
+        <span class="chip">Mayo · 1–12 jun 2026</span>
+        <h3 class="serif" style="font-size:13pt;margin:2mm 0">Camino Portugués por la Costa</h3>
+        <p style="font-size:9pt;color:var(--muted)">Primera semana en la universidad. Segunda: 5 jornadas a pie (~25 km/día) con clases en ruta. Seminarios de peregrinaciones, arte jacobeo y paisaje.</p>
+      </div>
+      <div style="flex:1">
+        <span class="chip">Septiembre · 21 sep–2 oct</span>
+        <h3 class="serif" style="font-size:13pt;margin:2mm 0">Camino Primitivo</h3>
+        <p style="font-size:9pt;color:var(--muted)">Misma estructura de dos semanas. Aulas itinerantes y autobús de apoyo. En Santiago: San Martín Pinario, museos y Ciudad de la Cultura.</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:3mm;margin-bottom:4mm">
+      <img class="photo" src="assets/p5-campus.jpg" alt="Grupo en fortaleza" style="flex:1.15;height:58mm" />
+      <img class="photo" src="assets/p9-camino.jpg" alt="Viñedo y ruta" style="flex:0.85;height:58mm" />
+    </div>
+    <div style="display:flex;gap:4mm">
+      <div class="card" style="flex:1.2"><h3>Tasa 2026</h3><div class="meta">Alojamiento y comidas</div><p style="font-size:8.6pt;color:var(--muted)">Reserva 350 € · 2 semanas 1.500 €. En Santiago, residencia u hostal; en el Camino, albergue u hostal con pensión completa.</p></div>
+      <div class="card" style="flex:1"><h3>Hospitaleros</h3><div class="meta">1 semana · jun / oct</div><p style="font-size:8.6pt;color:var(--muted)">Lengua y hospitalidad jacobea para quien acoge peregrinos.</p></div>
+      <div class="card" style="flex:1"><h3>A medida</h3><div class="meta">Universidades</div><p style="font-size:8.6pt;color:var(--muted)">Diseñamos el Camino como aula: fechas, tramo y contenidos.</p></div>
+    </div>
+  </div>
+  <div class="rule-bot"></div>
+  <div class="page-num r">9</div>
+</section>
+
+<!-- 10 360 -->
+<section class="page">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner">
+    <div class="kicker">Una experiencia completa 360º</div>
+    <h2 class="title">Alojamiento, cultura, prácticas y excursiones</h2>
+    <p class="lede">La oficina gestiona el alojamiento desde el día anterior al inicio hasta el día siguiente al final del curso.</p>
+    <div style="display:flex;gap:4mm;margin:5mm 0">
+      <article class="card" style="flex:1"><h3>Residencia</h3><div class="meta">Junio – agosto</div><p style="font-size:8.5pt;color:var(--muted)">Campus, 10–15 min del centro. Individual o doble, wifi, limpieza y cocinas.</p><p class="serif" style="color:var(--orange);margin-top:2mm">27 € / 20 € noche</p></article>
+      <article class="card" style="flex:1"><h3>Familias</h3><div class="meta">Todo el año</div><p style="font-size:8.5pt;color:var(--muted)">La mejor vía para el español. Media pensión o completa. Lavado de ropa incluido.</p><p class="serif" style="color:var(--orange);margin-top:2mm">30–39 € / noche</p></article>
+      <article class="card" style="flex:1"><h3>Pisos</h3><div class="meta">Consultar</div><p style="font-size:8.5pt;color:var(--muted)">Pisos céntricos con estudiantes. Habitación propia. Luz, agua, calefacción y wifi.</p><p class="serif" style="color:var(--orange);margin-top:2mm">18 € / día</p></article>
+    </div>
+    <div style="display:flex;gap:3mm;margin-bottom:4mm">
+      <img class="photo" src="assets/p10-b.jpg" alt="Convive y comparte mesa" style="flex:1;height:52mm" />
+      <img class="photo" src="assets/p11-life.jpg" alt="Visita de campus" style="flex:1;height:52mm" />
+    </div>
+    <div class="bar-row"><div class="bar-lab">Compra semanal</div><div class="bar"><i style="width:70%"></i></div><div class="bar-val">55–60 €</div></div>
+    <div class="bar-row"><div class="bar-lab">Menú del día</div><div class="bar"><i style="width:28%"></i></div><div class="bar-val">~15 €</div></div>
+    <div class="bar-row"><div class="bar-lab">Café / caña</div><div class="bar"><i style="width:12%"></i></div><div class="bar-val">1,20–2 €</div></div>
+    <div class="bar-row"><div class="bar-lab">Taxi aeropuerto</div><div class="bar"><i style="width:36%"></i></div><div class="bar-val">24 €</div></div>
+    <p style="margin-top:3mm;font-size:8.8pt;color:var(--muted)"><strong style="color:var(--ink)">Más allá del aula.</strong> Catedral y tejados, mercado de Abastos, tapas, voluntariado (B1) y excursiones por Galicia.</p>
+  </div>
+  <div class="rule-bot"></div>
+  <div class="page-num l">10</div>
+</section>
+
+<!-- 11 CITY -->
+<section class="page">
+  <div class="running">From Santiago to the World</div>
+  <div class="rule-top"></div>
+  <div class="inner">
+    <div class="kicker">Universidad · ciudad · camino</div>
+    <h2 class="title">Vive la experiencia</h2>
+    <div style="display:flex;gap:4mm;margin:5mm 0">
+      <article class="card" style="flex:1"><h3>Una universidad</h3><p style="font-size:8.6pt;color:var(--muted);margin-top:2mm">La USC tiene más de cinco siglos. Tradición y modernidad conviven, con proyección internacional. Visita Fonseca, San Xerome y Xeografía e Historia.</p></article>
+      <article class="card" style="flex:1"><h3>Una ciudad</h3><p style="font-size:8.6pt;color:var(--muted);margin-top:2mm">Acogedora, segura y verde. Soportales, gárgolas y el Mercado de Abastos, el segundo lugar más visitado después de la Catedral.</p></article>
+      <article class="card" style="flex:1"><h3>Un camino</h3><p style="font-size:8.6pt;color:var(--muted);margin-top:2mm">La ruta más antigua del Viejo Continente, Primer Itinerario Cultural Europeo, hasta el santuario del Apóstol.</p></article>
+    </div>
+    <div style="display:flex;gap:6mm">
+      <div style="flex:1.05">
+        <div class="kicker" style="margin-bottom:3mm">10 razones</div>
+        <div class="reason"><b>01</b><p>Más de 70 años organizando cursos internacionales.</p></div>
+        <div class="reason"><b>02</b><p>Programas de A1 a C2, adaptados a cada nivel.</p></div>
+        <div class="reason"><b>03</b><p>Actividades culturales, deportivas y de ocio.</p></div>
+        <div class="reason"><b>04</b><p>Profesorado con amplia experiencia en ELE.</p></div>
+        <div class="reason"><b>05</b><p>Alojamiento y prácticas desde el primer día.</p></div>
+        <div class="reason"><b>06</b><p>Ciudad Patrimonio de la Humanidad.</p></div>
+        <div class="reason"><b>07</b><p>Universidad de cinco siglos y prestigio.</p></div>
+        <div class="reason"><b>08</b><p>Somos la meta del Camino de Santiago.</p></div>
+        <div class="reason"><b>09</b><p>Vida cultural, ocio y gastronomía gallega.</p></div>
+        <div class="reason"><b>10</b><p>El carácter hospitalario de los picheleiros.</p></div>
+      </div>
+      <div style="width:78mm">
+        <img class="photo" src="assets/p4-left.jpg" alt="Viñedo gallego" style="height:52mm;margin-bottom:3mm" />
+        <img class="photo" src="assets/p4-street.jpg" alt="Casco histórico" style="height:58mm" />
+        <p class="caption">Paisaje, viñedo y casco histórico: el aula también está en la ciudad.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rule-bot"></div>
+  <div class="page-num r">11</div>
+</section>
+
+<!-- 12 CONTACT -->
+<section class="page" style="background:#1c1c1c;color:#fff">
+  <img src="assets/p12-group.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32" />
+  <div class="inner" style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:20mm">
+    <div class="kicker" style="color:var(--gold)">Matrícula y contacto</div>
+    <h2 class="title" style="color:#fff;font-size:28pt;max-width:160mm;margin:2mm 0 6mm">¿Quieres matricularte?</h2>
+    <div style="display:flex;gap:8mm">
+      <div style="flex:1">
+        <div class="step"><div class="n">1</div><div><strong>Inscríbete en la web</strong><br><span style="color:#ddd;font-size:9pt">admin.cursosinternacionales.usc.es</span></div></div>
+        <div class="step"><div class="n">2</div><div><strong>Envía pasaporte o documento</strong><br><span style="color:#ddd;font-size:9pt">Y reserva plaza y, si lo deseas, alojamiento.</span></div></div>
+        <div class="step"><div class="n">3</div><div><strong>Abona la reserva</strong><br><span style="color:#ddd;font-size:9pt">Tarjeta o transferencia. El nombre del alumno debe figurar en el pago.</span></div></div>
+        <div class="step"><div class="n">4</div><div><strong>Completa el pago 15 días antes</strong><br><span style="color:#ddd;font-size:9pt">Cancelaciones por escrito. Visado denegado: documento oficial.</span></div></div>
+      </div>
+      <div style="width:78mm;background:var(--orange);padding:5mm 5.5mm">
+        <p style="font-size:8pt;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2mm">Conecta con nosotros</p>
+        <p style="font-size:10pt;line-height:1.45">Avda. das Ciencias 3, chalet 2<br>Campus Vida · 15782 Santiago de Compostela</p>
+        <p style="margin-top:3mm;font-size:10pt">Tel. +34 881 814 423<br>cursos.internacionales@usc.es</p>
+        <p style="margin-top:3mm;font-size:8pt;color:#ffe8d2">ABANCA · IBAN ES81 2080 0388 2330 4000 1154<br>BIC/SWIFT CAGLESMMXXX</p>
+        <p style="margin-top:3mm;font-weight:700">cursosinternacionales.usc.es</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 </body>

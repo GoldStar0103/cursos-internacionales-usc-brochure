@@ -1,4 +1,3 @@
-const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
@@ -22,15 +21,14 @@ async function main() {
   await new Promise((r) => setTimeout(r, 1500));
   await page.pdf({
     path: out,
-    width: "594mm",
-    height: "210mm",
+    width: "210mm",
+    height: "297mm",
     printBackground: true,
     preferCSSPageSize: true,
     margin: { top: "0", right: "0", bottom: "0", left: "0" },
   });
   await browser.close();
-  const st = fs.statSync(out);
-  console.log("Wrote", out, st.size);
+  console.log("Wrote", out, fs.statSync(out).size);
 }
 
 main().catch((err) => {
